@@ -18,6 +18,7 @@ package services
 
 import base.SpecBase
 import org.apache.fop.apps.FopFactory
+import org.apache.pdfbox.Loader
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.text.PDFTextStripper
 import org.scalatest.concurrent.ScalaFutures
@@ -118,7 +119,7 @@ class PdfGeneratorServiceSpec extends SpecBase with ScalaFutures {
       s"write a valid $pdfType PDF file" in {
 
         val file: File           = new File(s"test/resources/fop/$pdfType-test.pdf")
-        val document: PDDocument = PDDocument.load(file)
+        val document: PDDocument = Loader.loadPDF(file)
 
         try {
           val textStripper: PDFTextStripper = new PDFTextStripper
